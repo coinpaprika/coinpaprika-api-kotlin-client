@@ -53,7 +53,7 @@ for (ticker in tickers) {
 ```
 
 For any service method that takes an `id` (for example `TickersService.getTicker`,
-`CoinsService.getCoin`, `TagsService.getTag`, `PeopleService.getPerson`), wrap the
+`CoinsService.getCoin`, `TagsService.getTag`), wrap the
 service with `withIdValidation()` if the id ever comes from a user or another
 system. The wrapper rejects an empty id, "." and "..", and an id that contains a
 path separator, a query or fragment delimiter, a percent sign, whitespace, a
