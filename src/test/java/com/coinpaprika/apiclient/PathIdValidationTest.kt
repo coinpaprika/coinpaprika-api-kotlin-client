@@ -37,6 +37,7 @@ private class StubTickersService : TickersService {
 }
 
 private class StubPeopleService : PeopleService {
+    @Suppress("OVERRIDE_DEPRECATION")
     override suspend fun getPerson(id: String) = throw DelegateCalled()
     override suspend fun getTweets(id: String) = throw DelegateCalled()
 }
@@ -137,6 +138,7 @@ class PathIdValidationTest {
         }
     }
 
+    @Suppress("DEPRECATION")
     @Test
     fun `PeopleService rejects bad ids before calling the delegate`() = runBlocking {
         val service: PeopleService = StubPeopleService().withIdValidation()

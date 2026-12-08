@@ -8,8 +8,10 @@ import com.coinpaprika.apiclient.entity.TweetEntity
  * the underlying Retrofit call is made.
  */
 class ValidatingPeopleService(private val delegate: PeopleService) : PeopleService {
+    @Suppress("OVERRIDE_DEPRECATION")
     override suspend fun getPerson(id: String): PersonEntity {
         PathId.require(id)
+        @Suppress("DEPRECATION")
         return delegate.getPerson(id)
     }
 
@@ -19,5 +21,14 @@ class ValidatingPeopleService(private val delegate: PeopleService) : PeopleServi
     }
 }
 
-/** Wraps this [PeopleService] with id validation. */
+/**
+ * Wraps this [PeopleService] with id validation.
+ *
+ * Deprecated together with [PeopleService.getPerson]: the CoinPaprika API no
+ * longer serves `GET /v1/people/{id}`, and it will be removed in the next major
+ * version.
+ */
+@Deprecated(
+    message = "The API no longer serves /v1/people/{id}; calls fail with 404. Will be removed in the next major version."
+)
 fun PeopleService.withIdValidation(): PeopleService = ValidatingPeopleService(this)
