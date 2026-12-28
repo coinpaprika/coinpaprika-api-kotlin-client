@@ -5,7 +5,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Android-blue.svg?style=flat)](https://developer.android.com/about/)
 ![Kotlin 1.6.21](https://img.shields.io/badge/Kotlin-1.6.21-orange.svg)
 
-This library is written in Kotlin and provides a way to retrieve data from [Coinpaprika.com API](https://api.coinpaprika.com/).
+This library is written in Kotlin and provides a way to retrieve data from [Coinpaprika.com API](https://docs.coinpaprika.com).
 It uses [Retrofit](https://square.github.io/retrofit/), [Moshi](https://github.com/square/moshi) and [Kotlin coroutines](https://kotlinlang.org/docs/coroutines-overview.html).
 
 ## Installation
